@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>维度关键词词云 · JD-CV 结构化匹配评分系统</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8fa;color:#1f2733;font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:36px 24px 80px}
+.back{display:inline-block;font-size:12px;color:#2e6b9e;text-decoration:none;margin-bottom:18px}
+h1{font-size:24px;font-weight:600;margin:0 0 6px}
+.sub{color:#637084;font-size:13px;margin-bottom:16px}
+.kpi{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.kpi div{background:#fff;border:1px solid #e3e6ec;border-radius:8px;padding:6px 14px;font-size:12px;color:#637084}
+.kpi b{color:#1f4e78;font-size:14px;margin-right:4px}
+.nav{background:#fff;border:1px solid #e3e6ec;border-radius:10px;padding:10px 14px;margin-bottom:22px;display:flex;flex-wrap:wrap;gap:8px 14px}
+.nav a{font-size:12px;color:#2e6b9e;text-decoration:none}
+.nav a:hover{text-decoration:underline}
+.sec{background:#fff;border:1px solid #e3e6ec;border-radius:12px;padding:18px 22px;margin-bottom:14px}
+.sechead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;border-bottom:1px solid #eef1f6;padding-bottom:10px;margin-bottom:12px}
+.sectitle{font-size:16px;font-weight:600}
+.sectitle .idx{font-family:ui-monospace,Consolas,monospace;color:#9aa5b4;font-size:13px;margin-right:6px}
+.secop{font-size:12px;color:#637084}
+.tag{font-size:10px;padding:2px 8px;border-radius:20px;margin-left:6px;font-weight:500}
+.tag.num{background:#e8f1fa;color:#2e6b9e}
+.tag.con{background:#f5eff9;color:#7a5195}
+.cloud{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:680px){.cloud{grid-template-columns:1fr}}
+.grp{border-radius:9px;padding:10px 12px}
+.jdgrp{background:#f4f8fd;border:1px solid #e3eef8}
+.cvgrp{background:#f2faf5;border:1px solid #e1f2e8}
+.glabel{font-size:11px;color:#637084;margin-bottom:8px;font-weight:500}
+.words{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;padding:6px 2px;min-height:44px}
+.w{display:inline-block;line-height:1.4;cursor:default;white-space:nowrap;transition:.15s}
+.w:hover{filter:brightness(.9);transform:scale(1.06)!important}
+.w.jd{color:#1f5fa0;font-weight:500}
+.w.cv{color:#247a4d;font-weight:500}
+.empty{color:#b4bcc8;font-size:12px}
+.meta{margin-top:20px;font-size:12px;color:#637084;border-top:1px solid #e3e6ec;padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← 返回项目首页</a>
+<h1>维度关键词词云</h1>
+<div class="sub">当前关键词字典 v1.2 · 按 10 个维度分开展示，字号随词的具体度递增，蓝色=JD 需求词、绿色=CV 能力词；悬停查看来源唯一ID与溯源</div>
+<div class="kpi">
+  <div><b>10</b>个维度</div>
+  <div><b>136</b>条关键词</div>
+  <div><b>70</b>条 JD 词</div>
+  <div><b>66</b>条 CV 词</div>
+</div>
+<div class="nav"><a href="#dim1">职级</a> <a href="#dim2">年限</a> <a href="#dim3">学历</a> <a href="#dim4">行业</a> <a href="#dim5">产品类型</a> <a href="#dim6">BC端</a> <a href="#dim7">工作方向</a> <a href="#dim8">位置</a> <a href="#dim9">工具</a> <a href="#dim10">AI含量</a></div>
+
+<div class="sec" id="dim1">
+  <div class="sechead">
+    <div class="sectitle"><span class="idx">01</span> 职级 <span class="tag num">数值直接对应</span></div>
+    <div class="secop">通道·不对称偏差 ｜ JD 5 · CV 6</div>
+  </div>
+  <div class="cloud">
+    <div class="grp jdgrp"><div class="glabel">JD 需求关键词</div><div class="words"><span class="w jd" style="font-size:14px;transform:rotate(-2deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">独立负责</span>
+<span class="w jd" style="font-size:16px;transform:rotate(0deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">具备一定管理能力</span>
+<span class="w jd" style="font-size:22px;transform:rotate(2deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">协调业务、算法、工程等部门进度</span>
+<span class="w jd" style="font-size:19px;transform:rotate(2deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">对结果负责，不做传声筒</span>
+<span class="w jd" style="font-size:19px;transform:rotate(0deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">对订单规模及用户体验负责</span></div></div>
+    <div class="grp cvgrp"><div class="glabel">CV 能力关键词</div><div class="words"><span class="w cv" style="font-size:14px;transform:rotate(0deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">0-1搭建</span>
+<span class="w cv" style="font-size:19px;transform:rotate(0deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">负责会员体系0-1搭建</span>
+<span class="w cv" style="font-size:19px;transform:rotate(0deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">搭建产品运营指标体系</span>
+<span class="w cv" style="font-size:19px;transform:rotate(-2deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">建立充电桩安装服务管理体系</span>
+<span class="w cv" style="font-size:19px;transform:rotate(0deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">建立供应商考核管理体系</span>
+<span class="w cv" style="font-size:22px;transform:rotate(2deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">向总裁汇报后成为新的产品生产规范</span></div></div>
+  </div>
+</div>
+<div class="sec" id="dim2">
+  <div class="sechead">
+    <div class="sectitle"><span class="idx">02</span> 年限 <span class="tag num">数值直接对应</span></div>
+    <div class="secop">硬线层·声明值核验 ｜ JD 3 · CV 3</div>
+  </div>
+  <div class="cloud">
+    <div class="grp jdgrp"><div class="glabel">JD 需求关键词</div><div class="words"><span class="w jd" style="font-size:19px;transform:rotate(1deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">3年以上AI相关工作经验</span>
+<span class="w jd" style="font-size:19px;transform:rotate(1deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">2年以上（放宽条件）</span>
+<span class="w jd" style="font-size:19px;transform:rotate(0deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">4年+互联网产品经验</span></div></div>
+    <div class="grp cvgrp"><div class="glabel">CV 能力关键词</div><div class="words"><span class="w cv" style="font-size:19px;transform:rotate(-1deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">近两年用户增长400w+</span>
+<span class="w cv" style="font-size:22px;transform:rotate(-2deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">2021.02~2023.05</span>
+<span class="w cv" style="font-size:16px;transform:rotate(0deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">充电桩服务专员</span></div></div>
+  </div>
+</div>
+<div class="sec" id="dim3">
+  <div class="sechead">
+    <div class="sectitle"><span class="idx">03</span> 学历 <span class="tag con">数值指代关键词内容</span></div>
+    <div class="secop">硬线层·分档核验 ｜ JD 4 · CV 0</div>
+  </div>
+  <div class="cloud">
+    <div class="grp jdgrp"><div class="glabel">JD 需求关键词</div><div class="words"><span class="w jd" style="font-size:16px;transform:rotate(2deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">研究生及以上学历</span>
+<span class="w jd" style="font-size:14px;transform:rotate(-2deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">985高校</span>
+<span class="w jd" style="font-size:14px;transform:rotate(-1deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">本科</span>
+<span class="w jd" style="font-size:22px;transform:rotate(-2deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">985高校或大厂相关经验者优先</span></div></div>
+    <div class="grp cvgrp"><div class="glabel">CV 能力关键词</div><div class="words"><span class="empty">（无）</span></div></div>
+  </div>
+</div>
+<div class="sec" id="dim4">
+  <div class="sechead">
+    <div class="sectitle"><span class="idx">04</span> 行业 <span class="tag con">数值指代关键词内容</span></div>
+    <div class="secop">有向图路径距离 ｜ JD 12 · CV 9</div>
+  </div>
+  <div class="cloud">
+    <div class="grp jdgrp"><div class="glabel">JD 需求关键词</div><div class="words"><span class="w jd" style="font-size:14px;transform:rotate(2deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">应急管理</span>
+<span class="w jd" style="font-size:14px;transform:rotate(-1deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">消防</span>
+<span class="w jd" style="font-size:14px;transform:rotate(1deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">企业安全生产</span>
+<span class="w jd" style="font-size:14px;transform:rotate(1deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">政府监管</span>
+<span class="w jd" style="font-size:14px;transform:rotate(0deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">智慧安监</span>
+<span class="w jd" style="font-size:14px;transform:rotate(0deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">工业巡检</span>
+<span class="w jd" style="font-size:19px;transform:rotate(0deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">检查、隐患、整改流程</span>
+<span class="w jd" style="font-size:14px;transform:rotate(-1deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">餐饮外卖</span>
+<span class="w jd" style="font-size:14px;transform:rotate(2deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">本地生活</span>
+<span class="w jd" style="font-size:14px;transform:rotate(1deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">美团外卖</span>
+<span class="w jd" style="font-size:14px;transform:rotate(0deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">拼好饭</span>
+<span class="w jd" style="font-size:16px;transform:rotate(0deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">餐饮行业数字化</span></div></div>
+    <div class="grp cvgrp"><div class="glabel">CV 能力关键词</div><div class="words"><span class="w cv" style="font-size:14px;transform:rotate(-1deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">抖音本地生活</span>
+<span class="w cv" style="font-size:14px;transform:rotate(1deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">scrm</span>
+<span class="w cv" style="font-size:14px;transform:rotate(-1deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">门店pos端</span>
+<span class="w cv" style="font-size:14px;transform:rotate(0deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">线上订单履约</span>
+<span class="w cv" style="font-size:14px;transform:rotate(0deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">比亚迪</span>
+<span class="w cv" style="font-size:14px;transform:rotate(-1deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">汽车售后服务</span>
+<span class="w cv" style="font-size:14px;transform:rotate(1deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">充电桩</span>
+<span class="w cv" style="font-size:16px;transform:rotate(-1deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">新能源充电/运营</span>
+<span class="w cv" style="font-size:14px;transform:rotate(0deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">门店运营体系</span></div></div>
+  </div>
+</div>
+<div class="sec" id="dim5">
+  <div class="sechead">
+    <div class="sectitle"><span class="idx">05</span> 产品类型 <span class="tag con">数值指代关键词内容</span></div>
+    <div class="secop">集合重合+程度分 ｜ JD 10 · CV 12</div>
+  </div>
+  <div class="cloud">
+    <div class="grp jdgrp"><div class="glabel">JD 需求关键词</div><div class="words"><span class="w jd" style="font-size:19px;transform:rotate(0deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">AI能力的产品定义与迭代</span>
+<span class="w jd" style="font-size:14px;transform:rotate(0deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">算法产品化</span>
+<span class="w jd" style="font-size:22px;transform:rotate(0deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">AR眼镜/AR头盔/手机/机器狗</span>
+<span class="w jd" style="font-size:14px;transform:rotate(-2deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">智能穿戴</span>
+<span class="w jd" style="font-size:14px;transform:rotate(-1deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">行业终端</span>
+<span class="w jd" style="font-size:14px;transform:rotate(0deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">卖场设计</span>
+<span class="w jd" style="font-size:16px;transform:rotate(2deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">商品呈现/货架</span>
+<span class="w jd" style="font-size:14px;transform:rotate(0deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">交易模式</span>
+<span class="w jd" style="font-size:14px;transform:rotate(-2deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">流量变现</span>
+<span class="w jd" style="font-size:16px;transform:rotate(-1deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">平台规则/治理体系</span></div></div>
+    <div class="grp cvgrp"><div class="glabel">CV 能力关键词</div><div class="words"><span class="w cv" style="font-size:14px;transform:rotate(-1deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">会员体系</span>
+<span class="w cv" style="font-size:14px;transform:rotate(1deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">付费会员卡</span>
+<span class="w cv" style="font-size:14px;transform:rotate(0deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">用户触达体系</span>
+<span class="w cv" style="font-size:14px;transform:rotate(0deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">营销活动</span>
+<span class="w cv" style="font-size:19px;transform:rotate(0deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">基础平台/订单流程优化</span>
+<span class="w cv" style="font-size:14px;transform:rotate(-2deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">商业化变现</span>
+<span class="w cv" style="font-size:14px;transform:rotate(-1deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">售后服务权益</span>
+<span class="w cv" style="font-size:14px;transform:rotate(-2deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">服务包</span>
+<span class="w cv" style="font-size:19px;transform:rotate(2deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">充电桩安装服务管理体系</span>
+<span class="w cv" style="font-size:14px;transform:rotate(-1deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">cpim系统</span>
+<span class="w cv" style="font-size:14px;transform:rotate(-2deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">冬季胎产品</span>
+<span class="w cv" style="font-size:14px;transform:rotate(0deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">聚合派单策略</span></div></div>
+  </div>
+</div>
+<div class="sec" id="dim6">
+  <div class="sechead">
+    <div class="sectitle"><span class="idx">06</span> BC端 <span class="tag con">数值指代关键词内容</span></div>
+    <div class="secop">集合覆盖度 ｜ JD 4 · CV 4</div>
+  </div>
+  <div class="cloud">
+    <div class="grp jdgrp"><div class="glabel">JD 需求关键词</div><div class="words"><span class="w jd" style="font-size:16px;transform:rotate(-2deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">监管端、企业端</span>
+<span class="w jd" style="font-size:16px;transform:rotate(1deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">面向用户的产品设计</span>
+<span class="w jd" style="font-size:16px;transform:rotate(2deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">消费者/用户侧</span>
+<span class="w jd" style="font-size:19px;transform:rotate(2deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">平台、用户、商家价值最大化</span></div></div>
+    <div class="grp cvgrp"><div class="glabel">CV 能力关键词</div><div class="words"><span class="w cv" style="font-size:19px;transform:rotate(2deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">用户增长/用户触达/社群</span>
+<span class="w cv" style="font-size:19px;transform:rotate(-1deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">scrm后台/门店pos端</span>
+<span class="w cv" style="font-size:19px;transform:rotate(0deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">车主用户旅程图与权益</span>
+<span class="w cv" style="font-size:22px;transform:rotate(1deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">门店/供应商/全国服务商管理</span></div></div>
+  </div>
+</div>
+<div class="sec" id="dim7">
+  <div class="sechead">
+    <div class="sectitle"><span class="idx">07</span> 工作方向 <span class="tag con">数值指代关键词内容</span></div>
+    <div class="secop">集合重合 ｜ JD 12 · CV 12</div>
+  </div>
+  <div class="cloud">
+    <div class="grp jdgrp"><div class="glabel">JD 需求关键词</div><div class="words"><span class="w jd" style="font-size:16px;transform:rotate(1deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">产品定义与迭代</span>
+<span class="w jd" style="font-size:14px;transform:rotate(0deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">算法产品化</span>
+<span class="w jd" style="font-size:14px;transform:rotate(1deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">多端体验适配</span>
+<span class="w jd" style="font-size:14px;transform:rotate(0deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">两侧推进</span>
+<span class="w jd" style="font-size:19px;transform:rotate(0deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">工程联调与门禁/验收标准</span>
+<span class="w jd" style="font-size:16px;transform:rotate(0deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">资源统筹与风险升级</span>
+<span class="w jd" style="font-size:14px;transform:rotate(0deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">卖场设计</span>
+<span class="w jd" style="font-size:19px;transform:rotate(1deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">产品规划及运营场景落地</span>
+<span class="w jd" style="font-size:14px;transform:rotate(-2deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">用户痛点挖掘</span>
+<span class="w jd" style="font-size:19px;transform:rotate(-1deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">流量变现与交易模式探索</span>
+<span class="w jd" style="font-size:16px;transform:rotate(1deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">治理和表达体系</span>
+<span class="w jd" style="font-size:19px;transform:rotate(0deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">AB实验/评估指标体系</span></div></div>
+    <div class="grp cvgrp"><div class="glabel">CV 能力关键词</div><div class="words"><span class="w cv" style="font-size:16px;transform:rotate(-1deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">用户增长/裂变推广</span>
+<span class="w cv" style="font-size:14px;transform:rotate(0deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">会员体系搭建</span>
+<span class="w cv" style="font-size:14px;transform:rotate(1deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">用户触达体系</span>
+<span class="w cv" style="font-size:14px;transform:rotate(-1deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">营销活动</span>
+<span class="w cv" style="font-size:14px;transform:rotate(0deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">订单流程优化</span>
+<span class="w cv" style="font-size:16px;transform:rotate(0deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">商业化变现/拉新</span>
+<span class="w cv" style="font-size:19px;transform:rotate(-1deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">用户需求识别与旅程地图设计</span>
+<span class="w cv" style="font-size:16px;transform:rotate(-2deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">服务产品开发及运营</span>
+<span class="w cv" style="font-size:16px;transform:rotate(2deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">服务标准及流程优化</span>
+<span class="w cv" style="font-size:14px;transform:rotate(0deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">供应商管理</span>
+<span class="w cv" style="font-size:19px;transform:rotate(0deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">策略设计（聚合派单）</span>
+<span class="w cv" style="font-size:14px;transform:rotate(0deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">生产规范定义</span></div></div>
+  </div>
+</div>
+<div class="sec" id="dim8">
+  <div class="sechead">
+    <div class="sectitle"><span class="idx">08</span> 位置 <span class="tag con">数值指代关键词内容</span></div>
+    <div class="secop">分档覆盖 ｜ JD 6 · CV 5</div>
+  </div>
+  <div class="cloud">
+    <div class="grp jdgrp"><div class="glabel">JD 需求关键词</div><div class="words"><span class="w jd" style="font-size:19px;transform:rotate(0deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">从需求到上线的产品设计</span>
+<span class="w jd" style="font-size:14px;transform:rotate(-2deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">发版前验收</span>
+<span class="w jd" style="font-size:16px;transform:rotate(0deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">线上效果持续优化</span>
+<span class="w jd" style="font-size:19px;transform:rotate(2deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">从产品规划到运营场景落地</span>
+<span class="w jd" style="font-size:19px;transform:rotate(2deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">从方案到落地完整链路</span>
+<span class="w jd" style="font-size:19px;transform:rotate(0deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">从卖场治理到表现的全链条</span></div></div>
+    <div class="grp cvgrp"><div class="glabel">CV 能力关键词</div><div class="words"><span class="w cv" style="font-size:14px;transform:rotate(0deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">0-1搭建</span>
+<span class="w cv" style="font-size:14px;transform:rotate(0deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">全流程优化</span>
+<span class="w cv" style="font-size:19px;transform:rotate(0deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">上线三个月/上线一个季度</span>
+<span class="w cv" style="font-size:22px;transform:rotate(0deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">从0-1的产品定义、商业模式分析、产品上线销售</span>
+<span class="w cv" style="font-size:19px;transform:rotate(0deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">服务标准与服务流程搭建</span></div></div>
+  </div>
+</div>
+<div class="sec" id="dim9">
+  <div class="sechead">
+    <div class="sectitle"><span class="idx">09</span> 工具 <span class="tag num">数值直接对应</span></div>
+    <div class="secop">锚点校准连续分 ｜ JD 7 · CV 15</div>
+  </div>
+  <div class="cloud">
+    <div class="grp jdgrp"><div class="glabel">JD 需求关键词</div><div class="words"><span class="w jd" style="font-size:16px;transform:rotate(2deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">可落地的产品方案</span>
+<span class="w jd" style="font-size:14px;transform:rotate(1deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">验收标准</span>
+<span class="w jd" style="font-size:16px;transform:rotate(0deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">实现路径和效果标准</span>
+<span class="w jd" style="font-size:14px;transform:rotate(-1deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">产品规划</span>
+<span class="w jd" style="font-size:14px;transform:rotate(-2deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">AB实验</span>
+<span class="w jd" style="font-size:14px;transform:rotate(1deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">评估指标体系</span>
+<span class="w jd" style="font-size:22px;transform:rotate(0deg)" title="JD · JD-PM-005 · JD-PM.xlsx#5">治理和表达体系/平台规则设计</span></div></div>
+    <div class="grp cvgrp"><div class="glabel">CV 能力关键词</div><div class="words"><span class="w cv" style="font-size:14px;transform:rotate(0deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">会员卡方案</span>
+<span class="w cv" style="font-size:14px;transform:rotate(1deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">消息订阅方案</span>
+<span class="w cv" style="font-size:19px;transform:rotate(-2deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">scrm后台消息推送设计</span>
+<span class="w cv" style="font-size:19px;transform:rotate(1deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">活动页面方案设计/后台配置</span>
+<span class="w cv" style="font-size:22px;transform:rotate(0deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">用户增长400w+/付费会员转化率25%</span>
+<span class="w cv" style="font-size:22px;transform:rotate(1deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">社群用户增长40w+/转化率提升9.5%</span>
+<span class="w cv" style="font-size:22px;transform:rotate(2deg)" title="CV · CV-PM-002 · CV-PM.xlsx#2">活动参与60w+/营收322w/营收千万</span>
+<span class="w cv" style="font-size:19px;transform:rotate(0deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">用户旅程图/售后服务权益</span>
+<span class="w cv" style="font-size:16px;transform:rotate(-1deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">产品运营指标体系</span>
+<span class="w cv" style="font-size:16px;transform:rotate(-1deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">售后服务生态全景图</span>
+<span class="w cv" style="font-size:22px;transform:rotate(0deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">安装管理规范文件/cpim业务意见</span>
+<span class="w cv" style="font-size:22px;transform:rotate(0deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">供应商考核管理体系/KPI指标</span>
+<span class="w cv" style="font-size:22px;transform:rotate(-2deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">充电枪线设计方案/新生产规范</span>
+<span class="w cv" style="font-size:19px;transform:rotate(-2deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">服务产品成本下降40%</span>
+<span class="w cv" style="font-size:22px;transform:rotate(-1deg)" title="CV · CV-PM-003 · CV-PM.xlsx#3">安装服务时效由10日提升至7日/行业第一</span></div></div>
+  </div>
+</div>
+<div class="sec" id="dim10">
+  <div class="sechead">
+    <div class="sectitle"><span class="idx">10</span> AI含量 <span class="tag num">数值直接对应</span></div>
+    <div class="secop">锚点校准连续分(高权重) ｜ JD 7 · CV 0</div>
+  </div>
+  <div class="cloud">
+    <div class="grp jdgrp"><div class="glabel">JD 需求关键词</div><div class="words"><span class="w jd" style="font-size:14px;transform:rotate(2deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">AI识隐患</span>
+<span class="w jd" style="font-size:14px;transform:rotate(1deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">算法产品化</span>
+<span class="w jd" style="font-size:22px;transform:rotate(0deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">AI能力转化成产品的技术思维</span>
+<span class="w jd" style="font-size:14px;transform:rotate(0deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">判断能力边界</span>
+<span class="w jd" style="font-size:22px;transform:rotate(0deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">从0到1交付AI产品并按线上效果迭代</span>
+<span class="w jd" style="font-size:22px;transform:rotate(2deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">具备AI背景/3年以上AI相关工作经验</span>
+<span class="w jd" style="font-size:22px;transform:rotate(2deg)" title="JD · JD-PM-002 · JD-PM.xlsx#2">与算法、工程团队对齐实现路径</span></div></div>
+    <div class="grp cvgrp"><div class="glabel">CV 能力关键词</div><div class="words"><span class="empty">（无）</span></div></div>
+  </div>
+</div>
+<div class="meta">数据来源：versioned/各维度关键词字典.json（v1.2）｜ 每次 JD-CV 打分自动抽取并追加，保留唯一ID与源文件行溯源</div>
+</div>
+</body>
+</html>

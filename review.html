@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>维度数值人工核验台（测试阶段）</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--line:#e3e6ec;--t1:#1f2733;--t2:#637084;--accent:#1f4e78;--num:#2e6b9e;--con:#7a5195;--warn:#b45309;--warn-bg:#fef3c7;--ok:#2f855a;--ok-bg:#eaf6ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t1);font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1400px;margin:0 auto;padding:24px 20px 80px}
+h1{font-size:21px;font-weight:600;margin:0 0 4px}
+.sub{color:var(--t2);font-size:13px;margin-bottom:16px}
+.rules{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:16px}
+.rules h2{font-size:14px;margin:0 0 8px;font-weight:600}
+.rules ol{margin:0;padding-left:20px;font-size:13px;color:var(--t2)}
+.rules li{margin:3px 0}
+.rules b{color:var(--t1)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:16px;position:sticky;top:0;z-index:5}
+.tab{padding:6px 12px;border:1px solid var(--line);border-radius:20px;cursor:pointer;font-size:12px;background:#fff;color:var(--t2);font-family:ui-monospace,Consolas,monospace}
+.tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab .kd{font-size:10px;opacity:.8;margin-left:4px}
+.btn{padding:7px 14px;border:1px solid var(--accent);border-radius:7px;cursor:pointer;font-size:12px;background:var(--accent);color:#fff;font-weight:500}
+.btn.ghost{background:#fff;color:var(--accent)}
+.btn.ok{background:var(--ok);border-color:var(--ok)}
+.prog{margin-left:auto;font-size:12px;color:var(--t2)}
+.prog b{color:var(--accent)}
+.sample{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.sample h2{font-size:15px;margin:0 0 2px}
+.sample .meta{font-size:12px;color:var(--t2);margin-bottom:12px}
+.uid{font-family:ui-monospace,Consolas,monospace;font-weight:600;color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+th{background:#f0f3f8;font-weight:600;position:sticky;top:0}
+td.c,th.c{text-align:center}
+.tag{font-size:10px;padding:2px 7px;border-radius:20px;white-space:nowrap}
+.tag.num{background:#e8f1fa;color:var(--num)}
+.tag.con{background:var(--con-bg,#f5eff9);color:var(--con)}
+.evid{color:var(--t2);font-size:11.5px;line-height:1.5}
+.hint{color:var(--warn);background:var(--warn-bg);border-radius:5px;padding:3px 6px;font-size:11px;margin-top:4px;display:inline-block}
+.inp{width:64px;border:1px solid var(--line);border-radius:5px;padding:4px 6px;text-align:center;font-size:13px;font-weight:600;color:var(--t1)}
+.inp:disabled{background:#f3f4f6;color:var(--t2)}
+.chk{width:15px;height:15px;cursor:pointer}
+tr.undeclared{background:#fffbeb}
+tr.confirmed{background:#f3fbf6}
+.rowbtn{padding:3px 8px;font-size:11px;border:1px solid var(--line);border-radius:5px;cursor:pointer;background:#fff;color:var(--t2)}
+.rowbtn.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.rawbox{border:1px solid var(--line);border-radius:8px;margin-bottom:12px;background:#fafbfd}
+.rawbox summary{cursor:pointer;padding:8px 12px;font-size:12px;color:var(--accent);font-weight:500;user-select:none}
+.rawtitle{font-weight:600;font-size:13px;padding:4px 12px;color:var(--t1)}
+.rawdesc{white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--t2);padding:0 12px 12px;max-height:320px;overflow:auto}
+.foot{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:12px 20px;display:flex;gap:12px;align-items:center;justify-content:center;box-shadow:0 -2px 10px rgba(0,0,0,.04)}
+
+.back{display:inline-block;font-size:12px;color:var(--accent);text-decoration:none;margin-bottom:14px}
+.back:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← 返回项目首页</a>
+<h1>维度数值人工核验台（测试阶段）</h1>
+<div class="sub">由你逐条 JD / CV 对每个维度数值裁决；核验台只列当前基线值、原文证据与口径，不替你定稿。你确认/改值后导出核验结果，我再回写全部产物。</div>
+
+<div class="rules">
+<h2>本轮确定的三条规则</h2>
+<ol>
+<li><b>人工 = 你裁决</b>：「测试」只提供交互核验，AI 不自行判定校准值、不直接回写。</li>
+<li><b>未声明 → 降权</b>：CV 未声明的维度（如年限、学历）不反推、不判"待核验"卡流程，而是降低该维度权重；降权系数 <input id="wfactor" type="number" step="0.1" min="0" max="1" value="0.3" style="width:56px;border:1px solid var(--line);border-radius:5px;padding:2px 5px">（原权重×该系数，用户可调）。</li>
+<li><b>无 AI 表述 → 0</b>：全文无 AI/大模型/算法表述的维度分量一律记 0（已应用）。</li>
+<li><b>核验结果反哺 rubric</b>：你导出的裁决值将与基线值比对，差异用于优化 rubric 标准（编码口径 / 边界库钉子 / 程度层锚点 / 权重 / 规则），生成修订建议供你确认后生效。</li>
+</ol>
+</div>
+
+<div class="bar" id="tabs"></div>
+<div id="content"></div>
+</div>
+
+<div class="foot">
+  <span class="prog">已确认 <b id="cn">0</b> / <b id="tot">0</b> 维</span>
+  <button class="btn ghost" id="confirmAll">全部按当前值确认</button>
+  <button class="btn ok" id="export">导出核验结果 JSON</button>
+</div>
+
+<script>
+const P = {"dims": ["职级", "年限", "学历", "行业", "产品类型", "B/C端", "工作方向", "位置", "工具", "AI含量"], "numericDims": ["职级", "年限", "工具", "AI含量"], "contentDims": ["学历", "行业", "产品类型", "B/C端", "工作方向", "位置"], "review": [{"uid": "JD-PM-002", "alias": "JD-A", "kind": "JD", "title": "Ai产品经理（应急消防）", "raw_title": "Ai产品经理（应急消防）", "raw_desc": "岗位职责\n业务端产品设计：负责监管端、企业端等场景中 AI 能力的产品定义与迭代。以 AI 识隐患为主线，兼顾智能管控措施、风险与制度等相关能力。具体范围随业务扩展。\n算法产品化：负责 AI 识隐患、智能管控措施等算法能力面向用户的产品设计，形成可落地的产品方案，并和业务目标对齐。\n多端体验：覆盖 AR 眼镜、AR 头盔、手机、机器狗等采集设备上的 AI 产品体验，按端和场景做相应适配。\n两侧推进：与业务产品经理对齐场景和标准，向算法团队输出可落地的产品方案，并依据一线反馈和线上效果持续优化。\n工程联调与门禁：拉通工程后端、客户端和 QA，完成接口联调，确定验收标准，把住发版前验收。\n资源统筹与风险升级：跨团队资源或排期冲突时主动协调，并及时向上预警；对结果负责，不做传声筒。\n任职要求\n经验背景：研究生及以上学历，3 年以上 AI 相关工作经验（985 高校可放宽至2 年以上），具备 AI 背景，能独立负责 AI 功能从需求到上线的产品设计。985 高校或大厂相关经验者优先。\n业务能力：熟悉应急管理、消防或企业安全生产中的检查、隐患、整改流程；了解政府监管与企业安全管理的差异。有相关行业经验者优先。\n技术理解：具备把 AI 能力转化成产品的技术思维。能判断能力边界，把技术可能收成清晰的产品方案，并与算法、工程团队对齐实现路径和效果标准。\n综合素质：沟通能力强，具备一定管理能力，能协调业务、算法、工程等部门的进度。关注客户体验，能用数据分析发现问题并驱动优化。文字功底好，归纳综合能力强，善于抓共性、做公约数，把复杂事情做简单。\n加分项\n有智能穿戴、移动采集或行业终端相关的产品经验。\n参与过智慧安监、消防或工业巡检类项目。\n有从 0 到 1 交付 AI 产品、并按线上效果完成迭代的案例。\n期待你加入一起安，一起抓安全，一起保平安。", "src": "data/JD-PM.xlsx#2", "dims": [{"dim": "职级", "type": "数值直接对应", "value": 7, "content": [], "op": "通道·不对称偏差", "evidence": "'能独立负责AI功能从需求到上线的产品设计'+'具备一定管理能力，协调业务、算法、工程等部门进度'", "undeclared": false, "hint": ""}, {"dim": "年限", "type": "数值直接对应", "value": 3, "content": [], "op": "硬线层·声明值核验", "evidence": "'3年以上AI相关工作经验（985高校可放宽至2年以上）'", "undeclared": false, "hint": ""}, {"dim": "学历", "type": "数值指代关键词内容", "value": 6, "content": ["研究生及以上学历", "985高校", "985高校或大厂相关经验者优先"], "op": "硬线层·分档核验", "evidence": "'研究生及以上学历，985高校或大厂相关经验者优先'", "undeclared": false, "hint": ""}, {"dim": "行业", "type": "数值指代关键词内容", "value": 9, "content": ["应急管理", "消防", "企业安全生产", "政府监管", "智慧安监", "工业巡检", "检查、隐患、整改流程"], "op": "覆盖+深度·有向图路径距离", "evidence": "应急管理/消防/企业安全生产/智慧安监/工业巡检，'检查、隐患、整改流程'", "undeclared": false, "hint": ""}, {"dim": "产品类型", "type": "数值指代关键词内容", "value": 8, "content": ["AI能力的产品定义与迭代", "算法产品化", "AR眼镜/AR头盔/手机/机器狗", "智能穿戴", "行业终端"], "op": "覆盖+深度·集合重合+程度分", "evidence": "AI能力产品定义与迭代/算法产品化/AR眼镜·头盔·手机·机器狗/智能穿戴/行业终端", "undeclared": false, "hint": ""}, {"dim": "B/C端", "type": "数值指代关键词内容", "value": 8, "content": ["监管端、企业端", "面向用户的产品设计"], "op": "覆盖层·集合覆盖度", "evidence": "'监管端、企业端等场景'+'算法能力面向用户的产品设计'", "undeclared": false, "hint": "参考：监管端(G)/企业端(B)为组织侧，'面向用户'指系统使用者而非C端消费者 → 可考虑组织单侧档"}, {"dim": "工作方向", "type": "数值指代关键词内容", "value": 9, "content": ["产品定义与迭代", "算法产品化", "多端体验适配", "两侧推进", "工程联调与门禁/验收标准", "资源统筹与风险升级"], "op": "覆盖层·集合重合", "evidence": "业务端产品设计/算法产品化/多端体验/两侧推进/工程联调与门禁/资源统筹与风险升级", "undeclared": false, "hint": ""}, {"dim": "位置", "type": "数值指代关键词内容", "value": 9, "content": ["从需求到上线的产品设计", "发版前验收", "线上效果持续优化"], "op": "覆盖层·分档覆盖", "evidence": "'从需求到上线的产品设计'+'发版前验收'+'线上效果持续优化'", "undeclared": false, "hint": ""}, {"dim": "工具", "type": "数值直接对应", "value": 6, "content": [], "op": "程度层·锚点校准连续分", "evidence": "'可落地的产品方案'+'验收标准'+'实现路径和效果标准'（无数量/规模/结果）", "undeclared": false, "hint": ""}, {"dim": "AI含量", "type": "数值直接对应", "value": 10, "content": [], "op": "程度层·锚点校准连续分(高权重)", "evidence": "'以AI识隐患为主线'+'算法产品化'+'3年以上AI经验'+'0到1交付AI产品'", "undeclared": false, "hint": ""}]}, {"uid": "JD-PM-005", "alias": "JD-B", "kind": "JD", "title": "拼好饭—卖场设计与治理产品", "raw_title": "拼好饭—卖场设计与治理产品", "raw_desc": "美团外卖秉承“帮大家吃得更好，生活更好”的使命，始终聚焦于消费者用餐需求。我们通过科技连接消费者和商家，依托庞大的骑手团队，以“线上+线下”的业务模式，为消费者提供品质化、精细化、多样化的餐饮外卖服务。\n外卖事业部是为用户与商家提供全链路交易服务的业务组织，围绕餐饮外卖搭建了包含外卖业务与创新孵化业务在内的多个部门。\n我们的目标是帮助商家开源增收、提高经营效率，促进餐饮行业数字化，以及为更多用户提供更便捷更有品质的外卖服务。加入我们，一起为上亿用户提供更好的用餐体验，帮助大家吃得更好，生活更好！\n岗位职责\n负责拼好饭卖场设计，通过卖场设计和商品的呈现，把货架转化为用户可感知的信任表达，让好商品脱颖而出。\n核心职责：\n1、负责拼好用户方向卖场设计工作，包括从产品规划及到运营场景落地，对订单规模及用户体验负责。\n2、极度关注用户，持续挖掘用户在选品、交易等场景上的痛点，通过产品化手段满足用户诉求，让用户能够便宜、放心、按时吃到外卖。\n3、结合用户需求和平台诉求，探索包含流量变现、交易模式等多种形态，实现平台、用户、商家价值的最大化。\n4、跨团队协作：与算法、品类运营、资源策略等团队协同，推进治理和表达体系从方案到落地的完整链路\n岗位基本需求\n1、本科，4年+互联网产品经验\n2、有用户侧商品表现力相关设计经验\n3、数据驱动，能设计AB实验、建立评估指标体系\n4、跨团队协作能力强\n岗位亮点\n可深度参与从卖场治理到表现的全链条，不仅仅是功能设计者，还可以积累平台规则设计经验", "src": "data/JD-PM.xlsx#5", "dims": [{"dim": "职级", "type": "数值直接对应", "value": 5, "content": [], "op": "通道·不对称偏差", "evidence": "'4年+互联网产品经验'+'对订单规模及用户体验负责'（无管理/带团队信号）", "undeclared": false, "hint": ""}, {"dim": "年限", "type": "数值直接对应", "value": 4, "content": [], "op": "硬线层·声明值核验", "evidence": "'4年+互联网产品经验'", "undeclared": false, "hint": ""}, {"dim": "学历", "type": "数值指代关键词内容", "value": 4, "content": ["本科"], "op": "硬线层·分档核验", "evidence": "'本科'", "undeclared": false, "hint": ""}, {"dim": "行业", "type": "数值指代关键词内容", "value": 8, "content": ["餐饮外卖", "本地生活", "美团外卖", "拼好饭", "餐饮行业数字化"], "op": "覆盖+深度·有向图路径距离", "evidence": "餐饮外卖/本地生活/美团外卖/拼好饭/餐饮行业数字化", "undeclared": false, "hint": ""}, {"dim": "产品类型", "type": "数值指代关键词内容", "value": 8, "content": ["卖场设计", "商品呈现/货架", "交易模式", "流量变现", "平台规则/治理体系"], "op": "覆盖+深度·集合重合+程度分", "evidence": "卖场设计/商品呈现货架/交易模式/流量变现/平台规则治理体系", "undeclared": false, "hint": ""}, {"dim": "B/C端", "type": "数值指代关键词内容", "value": 8, "content": ["消费者/用户侧", "平台、用户、商家价值最大化"], "op": "覆盖层·集合覆盖度", "evidence": "'消费者用餐需求'+'平台、用户、商家价值最大化'", "undeclared": false, "hint": ""}, {"dim": "工作方向", "type": "数值指代关键词内容", "value": 8, "content": ["卖场设计", "产品规划及运营场景落地", "用户痛点挖掘", "流量变现与交易模式探索", "治理和表达体系", "AB实验/评估指标体系"], "op": "覆盖层·集合重合", "evidence": "卖场设计/产品规划及运营场景落地/用户痛点挖掘/流量变现与交易模式/治理和表达体系/AB实验与评估指标", "undeclared": false, "hint": "参考：6个独立方向，口径4值+=9；当前8与JD-PM-002同为6方向=9存在不一致"}, {"dim": "位置", "type": "数值指代关键词内容", "value": 9, "content": ["从产品规划到运营场景落地", "从方案到落地完整链路", "从卖场治理到表现的全链条"], "op": "覆盖层·分档覆盖", "evidence": "'从产品规划到运营场景落地'+'从方案到落地完整链路'+'从卖场治理到表现全链条'", "undeclared": false, "hint": ""}, {"dim": "工具", "type": "数值直接对应", "value": 7, "content": [], "op": "程度层·锚点校准连续分", "evidence": "'设计AB实验、建立评估指标体系'+'治理和表达体系'+'平台规则设计'", "undeclared": false, "hint": ""}, {"dim": "AI含量", "type": "数值直接对应", "value": 0, "content": [], "op": "程度层·锚点校准连续分(高权重)", "evidence": "无AI能力要求（'与算法团队协同'为常规平台协作）", "undeclared": false, "hint": ""}]}, {"uid": "CV-PM-002", "alias": "CV-A", "kind": "CV", "title": "增长策略产品经理", "raw_title": "增长策略产品经理", "raw_desc": "1.用户增长项目：负责会员体系0-1搭建，付费会员卡方案，老带新会员推广项目裂变，近两年用户增长400w+，付费会员转化率25%2.用户触达体系建设：负责用户加好友到进群的全流程优化，用户消息订阅方案设计，scrm后台消息推送设计等，上线三个月社群用户增长40w+，转化率提升9.5%3.营销活动项目：负责“抽奖大转盘”项目，包括后台配置，前端的活动页面方案设计，并通过裂变分享得抽奖机会，扩大活动规模，活动参与人数60w+，预计活动预计带来营收322w4.基础平台建设与优化：线上订单流程优化项目（包括手持终端，门店pos端，用户前端的全流程优化），改善线上订单履约效率低，投诉退货率高的业务痛点，有效提升线上业绩5.商业化变现：抖音本地生活项目，对接抖音平台，利用平台提升拉新效率，扩大用户规模，抖音平台上线一个季度营收达千万", "src": "data/CV-PM.xlsx#2", "dims": [{"dim": "职级", "type": "数值直接对应", "value": 6, "content": [], "op": "通道·不对称偏差", "evidence": "独立负责会员体系/触达体系/营销活动等多项目0-1搭建，无管理/建立标准信号", "undeclared": false, "hint": ""}, {"dim": "年限", "type": "数值直接对应", "value": null, "content": [], "op": "硬线层·声明值核验", "evidence": "'近两年用户增长400w+'为成果周期，全文未声明总工作年限", "undeclared": true, "hint": ""}, {"dim": "学历", "type": "数值指代关键词内容", "value": null, "content": [], "op": "硬线层·分档核验", "evidence": "全文无学历与院校信息", "undeclared": true, "hint": ""}, {"dim": "行业", "type": "数值指代关键词内容", "value": 9, "content": ["抖音本地生活", "scrm", "门店pos端", "线上订单履约"], "op": "覆盖+深度·有向图路径距离", "evidence": "抖音本地生活/scrm/门店pos端/线上订单履约，'上线一季营收千万'", "undeclared": false, "hint": ""}, {"dim": "产品类型", "type": "数值指代关键词内容", "value": 8, "content": ["会员体系", "付费会员卡", "用户触达体系", "营销活动", "基础平台/订单流程优化", "商业化变现"], "op": "覆盖+深度·集合重合+程度分", "evidence": "会员体系/付费会员卡/用户触达体系/营销活动/基础平台订单流程/商业化变现", "undeclared": false, "hint": ""}, {"dim": "B/C端", "type": "数值指代关键词内容", "value": 3, "content": ["用户增长/用户触达/社群", "scrm后台/门店pos端"], "op": "覆盖层·集合覆盖度", "evidence": "用户增长/触达/社群（C端），scrm/pos为触达C端的运营工具", "undeclared": false, "hint": ""}, {"dim": "工作方向", "type": "数值指代关键词内容", "value": 9, "content": ["用户增长/裂变推广", "会员体系搭建", "用户触达体系", "营销活动", "订单流程优化", "商业化变现/拉新"], "op": "覆盖层·集合重合", "evidence": "用户增长/裂变/会员搭建/用户触达/营销活动/订单流程优化/商业化变现", "undeclared": false, "hint": ""}, {"dim": "位置", "type": "数值指代关键词内容", "value": 8, "content": ["0-1搭建", "全流程优化", "上线三个月/上线一个季度"], "op": "覆盖层·分档覆盖", "evidence": "0-1搭建/全流程优化/上线三个月·一季度运营", "undeclared": false, "hint": ""}, {"dim": "工具", "type": "数值直接对应", "value": 9, "content": [], "op": "程度层·锚点校准连续分", "evidence": "产出物(会员卡方案/消息订阅方案/scrm推送/活动页面)+成果(400w+/25%/40w+/9.5%/60w+/322w/千万)", "undeclared": false, "hint": ""}, {"dim": "AI含量", "type": "数值直接对应", "value": 0, "content": [], "op": "程度层·锚点校准连续分(高权重)", "evidence": "全文无AI/大模型/算法表述", "undeclared": false, "hint": ""}]}, {"uid": "CV-PM-003", "alias": "CV-B", "kind": "CV", "title": "策略产品经理", "raw_title": "策略产品经理", "raw_desc": "用户需求识别及旅程地图设计：负责比亚迪集团新车上市的售后服务权益设计：基于车型的客户需求，给出对应的售后服务权益。针对新品类（越野车）设计客户越野场景下的用户旅程图，给出对应售后服务策略。在职期间完成比亚迪、腾势、方程豹、仰望品牌车型权益设计。服务产品开发及运营提升：负责售后服务产品的开发及运营，搭建产品运营指标体系：在职期间，完成取送车、泊车、代用车的产品优化，多品牌服务包方案设计及上线，服务产品成本下降40%，服务产品搭载车型增加腾势、仰望、方程豹全系。产出售后服务生态全景图，落地冬季胎从0-1的产品定义、商业模式分析、产品上线销售，完成年度订单指标。服务标准及流程优化：完善门店运营体系，建立门店惊喜服务案例库，拉通内部宣传体系，将形成的优秀案例全国宣传，有效提升门店的服务质量。完成新品牌服务标准与服务流程搭建，针对客户特殊需求的服务场景，提出对应解决方案。汽车售后服务事业部-充电桩服务专员（2021.02~2023.05）深圳从0到1搭建充电桩安装服务管理体系：基于售后服务体系，建立充电桩安装管理规范文件，作为关键用户输出充电桩安装管理系统（cpim）的业务意见，建立供应商考核管理体系，充电桩运营关键指标搭建，在职期间，完成充电桩安装服务行业第一的安装量及服务质量快速提升改善。提出聚合派单，助力安装服务降本增效：“随机派单、资源浪费、定期扫单”是充电桩安装服务早期存在的问题，给出的解决策略是聚合派单，时间和空间做聚合,在不违背订单份额划分的前提下，解决订单更高效分配的问题。策略落地后，整体充电桩安装服务时效由10日提升至7日。供应商及充电桩安装服务管理：负责全国服务商的KPI指标梳理，对供应商的安装服务进行质量管理。定期走访供应商，了解一线实际安装情况，对业务运营及管理优化提出新策略。定义比亚迪充电桩枪线长度：比亚迪早期车辆存在各类不一样的充电口位置，加之客户的停车方式不一致，需要重新定义充电枪线的长度，以满足比亚迪本品车辆与他品车辆停车充电的需求。考虑充电桩安装位置及国标车位设计尺寸，结合客户停车方式，给出符合经济性与场景覆盖率的充电枪线设计方案，向总裁汇报后成为新的产品生产规范。", "src": "data/CV-PM.xlsx#3", "dims": [{"dim": "职级", "type": "数值直接对应", "value": 8, "content": [], "op": "通道·不对称偏差", "evidence": "'建立充电桩安装服务管理体系'+'建立供应商考核体系'+'向总裁汇报成为生产规范'+全国服务商管理", "undeclared": false, "hint": ""}, {"dim": "年限", "type": "数值直接对应", "value": 2.5, "content": [], "op": "硬线层·声明值核验", "evidence": "可考时段'2021.02~2023.05充电桩服务专员'约2.25年；另售后权益段未标时间", "undeclared": false, "hint": ""}, {"dim": "学历", "type": "数值指代关键词内容", "value": null, "content": [], "op": "硬线层·分档核验", "evidence": "全文无学历与院校信息", "undeclared": true, "hint": ""}, {"dim": "行业", "type": "数值指代关键词内容", "value": 9, "content": ["比亚迪", "汽车售后服务", "充电桩", "新能源充电/运营", "门店运营体系"], "op": "覆盖+深度·有向图路径距离", "evidence": "比亚迪/汽车售后服务/充电桩/新能源充电运营/门店运营体系，'行业第一'", "undeclared": false, "hint": ""}, {"dim": "产品类型", "type": "数值指代关键词内容", "value": 8, "content": ["售后服务权益", "服务包", "充电桩安装服务管理体系", "cpim系统", "冬季胎产品", "聚合派单策略"], "op": "覆盖+深度·集合重合+程度分", "evidence": "售后服务权益/服务包/充电桩管理体系/cpim/冬季胎/聚合派单策略", "undeclared": false, "hint": ""}, {"dim": "B/C端", "type": "数值指代关键词内容", "value": 8, "content": ["车主用户旅程图与权益", "门店/供应商/全国服务商管理"], "op": "覆盖层·集合覆盖度", "evidence": "车主用户旅程图与权益(C端)+门店/供应商/全国服务商管理(B端)", "undeclared": false, "hint": ""}, {"dim": "工作方向", "type": "数值指代关键词内容", "value": 9, "content": ["用户需求识别与旅程地图设计", "服务产品开发及运营", "服务标准及流程优化", "供应商管理", "策略设计（聚合派单）", "生产规范定义"], "op": "覆盖层·集合重合", "evidence": "需求识别与旅程地图/服务产品开发运营/服务标准流程/供应商管理/聚合派单策略/生产规范定义", "undeclared": false, "hint": ""}, {"dim": "位置", "type": "数值指代关键词内容", "value": 8, "content": ["从0-1的产品定义、商业模式分析、产品上线销售", "服务标准与服务流程搭建"], "op": "覆盖层·分档覆盖", "evidence": "'从0-1产品定义、商业模式分析、产品上线销售'+'服务标准与流程搭建'", "undeclared": false, "hint": ""}, {"dim": "工具", "type": "数值直接对应", "value": 9.5, "content": [], "op": "程度层·锚点校准连续分", "evidence": "产出物密集+建立标准(成为生产规范)+数据反哺(成本降40%/时效10→7日/行业第一)", "undeclared": false, "hint": ""}, {"dim": "AI含量", "type": "数值直接对应", "value": 0, "content": [], "op": "程度层·锚点校准连续分(高权重)", "evidence": "全文无AI/大模型/算法表述", "undeclared": false, "hint": ""}]}]};
+const review = P.review;
+let active = 0;
+let state = {}; // uid|dim -> {value, confirmed, downweight}
+review.forEach(s=>s.dims.forEach(d=>{
+  state[s.uid+"|"+d.dim] = {value:d.value, confirmed:false, downweight:d.undeclared};
+}));
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function fmt(v){return v===null||v===undefined?"—":v;}
+
+function renderTabs(){
+  document.getElementById("tabs").innerHTML = review.map((s,i)=>
+    `<div class="tab ${i===active?'on':''}" onclick="active=${i};renderAll()">${s.uid}<span class="kd">${s.kind}</span></div>`
+  ).join("") + `<span style="font-size:11px;color:var(--t2);margin-left:6px">降权系数 <b id="wf">${document.getElementById('wfactor').value}</b></span>`;
+}
+function renderSample(){
+  const s = review[active];
+  let h = `<div class="sample"><h2><span class="uid">${s.uid}</span> · ${esc(s.raw_title||s.title)}</h2>
+    <div class="meta">来源 ${s.src} ｜ ${s.kind} ｜ 共 ${s.dims.length} 维，请逐维确认或改值</div>
+    <details class="rawbox"><summary>原始 title &amp; desc（点击展开核对原文）</summary>
+      <div class="rawtitle">${esc(s.raw_title||s.title)}</div>
+      <div class="rawdesc">${esc(s.raw_desc)}</div>
+    </details>
+    <table><thead><tr>
+      <th style="width:78px">维度</th><th style="width:110px">类型</th>
+      <th class="c" style="width:78px">当前基线值</th>
+      <th class="c" style="width:78px">你的裁决值</th>
+      <th>原文证据 / 编码口径</th>
+      <th class="c" style="width:60px">未声明降权</th>
+      <th class="c" style="width:56px">确认</th>
+    </tr></thead><tbody>`;
+  s.dims.forEach(d=>{
+    const key=s.uid+"|"+d.dim, st=state[key];
+    const cls = st.confirmed?"confirmed":(d.undeclared?"undeclared":"");
+    const contentStr = d.content.length? `<div style="color:var(--con);font-size:11px;margin-top:3px">关键词：${d.content.map(esc).join(" / ")}</div>`:"";
+    h+=`<tr class="${cls}">
+      <td><b>${d.dim}</b></td>
+      <td><span class="tag ${P.numericDims.includes(d.dim)?'num':'con'}">${P.numericDims.includes(d.dim)?'数值直接对应':'数值指代关键词内容'}</span></td>
+      <td class="c">${fmt(d.value)}${contentStr}</td>
+      <td class="c"><input class="inp" type="number" step="0.5" min="0" max="10" value="${st.value===null?'':st.value}" ${d.undeclared?'disabled title="未声明，走降权"':''} onchange="state['${key}'].value=this.value===''?null:parseFloat(this.value);touch()"></td>
+      <td><div class="evid">${esc(d.evidence)}</div><div class="evid" style="margin-top:2px">口径：${esc(d.op)}</div>${d.hint?`<div class="hint">${esc(d.hint)}</div>`:''}</td>
+      <td class="c"><input type="checkbox" class="chk" ${st.downweight?'checked':''} onchange="state['${key}'].downweight=this.checked;touch()"></td>
+      <td class="c"><button class="rowbtn ${st.confirmed?'on':''}" onclick="state['${key}'].confirmed=!state['${key}'].confirmed;renderAll()">${st.confirmed?'✓已确认':'确认'}</button></td>
+    </tr>`;
+  });
+  h+="</tbody></table></div>";
+  document.getElementById("content").innerHTML=h;
+}
+function updateProg(){
+  const all=Object.keys(state), done=all.filter(k=>state[k].confirmed).length;
+  document.getElementById("cn").textContent=done;
+  document.getElementById("tot").textContent=all.length;
+  const wf=document.getElementById("wfactor").value;
+  if(document.getElementById("wf"))document.getElementById("wf").textContent=wf;
+}
+function touch(){updateProg();}
+function renderAll(){renderTabs();renderSample();updateProg();}
+document.getElementById("wfactor").oninput=renderTabs;
+document.getElementById("confirmAll").onclick=()=>{Object.keys(state).forEach(k=>state[k].confirmed=true);renderAll();};
+document.getElementById("export").onclick=()=>{
+  const out={
+    "核验人":"用户（人工）","日期":new Date().toISOString().slice(0,10),
+    "规则":{"未声明降权系数":parseFloat(document.getElementById("wfactor").value),"无AI表述":0,"人工裁决":"用户"},
+    "核验结果":review.map(s=>({
+      "唯一ID":s.uid,"标题":s.title,"来源":s.src,
+      "维度":s.dims.map(d=>({
+        "维度":d.dim,"维度类型":d.type,"基线值":d.value,
+        "裁决值":state[s.uid+"|"+d.dim].value,
+        "未声明降权":state[s.uid+"|"+d.dim].downweight,
+        "已确认":state[s.uid+"|"+d.dim].confirmed
+      }))
+    }))
+  };
+  const blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="人工核验结果.json";a.click();
+};
+renderAll();
+</script>
+</body>
+</html>
