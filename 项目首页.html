@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JD-CV 结构化匹配评分系统 · 项目说明</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8fa;color:#1f2733;font:14px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:25px;font-weight:600;margin:0 0 6px}
+.sub{color:#637084;font-size:14px;margin-bottom:22px}
+.kpi{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.kpi div{background:#fff;border:1px solid #e3e6ec;border-radius:9px;padding:8px 16px;font-size:12px;color:#637084}
+.kpi b{color:#1f4e78;font-size:15px;margin-right:4px}
+.entry{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:26px}
+.entry a{background:#f4f8fd;border:1px solid #cfe0f2;border-radius:10px;padding:14px 16px;text-decoration:none;color:inherit;display:flex;align-items:center;justify-content:space-between;transition:.15s}
+.entry a:hover{background:#eaf3fc;border-color:#1f4e78}
+.entry .t{font-weight:600;font-size:14px;color:#1f4e78}
+.entry .d{font-size:12px;color:#637084;margin-top:2px}
+.entry .go{color:#1f4e78;font-size:18px}
+.sec{background:#fff;border:1px solid #e3e6ec;border-radius:12px;padding:20px 24px;margin-bottom:16px}
+.sec h2{font-size:16px;font-weight:600;margin:0 0 12px;padding-left:10px;border-left:3px solid #1f4e78}
+.sec p{margin:0 0 10px;color:#374151}
+.sec p:last-child{margin-bottom:0}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px}
+th,td{border:1px solid #e3e6ec;padding:7px 10px;text-align:left}
+th{background:#f0f3f8;font-weight:600}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:#e8f1fa;color:#2e6b9e;margin-right:6px}
+.tag.con{background:#f5eff9;color:#7a5195}
+ul{margin:0;padding-left:20px}
+li{margin:5px 0}
+.hl{color:#1f4e78;font-weight:600}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.flow span{background:#eef3f9;border:1px solid #dce6f2;border-radius:7px;padding:6px 11px;font-size:12px}
+.flow i{color:#9aa5b4;font-style:normal}
+.note{font-size:12px;color:#637084;background:#fafbfd;border-left:3px solid #d1d5db;padding:8px 12px;margin-top:10px;border-radius:0 6px 6px 0}
+.meta{margin-top:24px;font-size:12px;color:#637084;border-top:1px solid #e3e6ec;padding-top:16px}
+
+.loopbox{background:#fbfdff;border:1px solid #e3eef8;border-radius:12px;padding:14px 10px 16px;margin:16px 0 2px}
+.looptitle{font-size:13px;font-weight:600;color:#1f4e78;text-align:center;margin-bottom:4px}
+.loopnote{font-size:11px;color:#637084;text-align:center;margin-top:4px;padding:0 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>JD-CV 结构化匹配评分系统</h1>
+<div class="sub">可解释、可人工校准的岗位—简历匹配评分框架（以产品经理为例）· rubric v0.2</div>
+<div class="kpi">
+  <div><b>73</b>条 JD</div>
+  <div><b>66</b>条 CV</div>
+  <div><b>532</b>级行业分类</div>
+  <div><b>10</b>维两类</div>
+  <div><b>v0.1→v0.2</b>人工核验升版</div>
+</div>
+
+<div class="entry">
+  <a href="人工核验台.html">
+    <div><div class="t">维度数值人工核验台</div><div class="d">逐条 JD/CV × 10 维，展示当前值、原文证据与口径，可交互裁决</div></div>
+    <span class="go">→</span>
+  </a>
+  <a href="关键词对应向量数据.html">
+    <div><div class="t">关键词对应向量数据</div><div class="d">10 维向量总览、关键词↔向量对应、数据血缘与原始文本</div></div>
+    <span class="go">→</span>
+  </a>
+  <a href="关键词词云.html">
+    <div><div class="t">维度关键词词云</div><div class="d">当前关键词字典 136 词，10 个维度分开展示，JD/CV 分色</div></div>
+    <span class="go">→</span>
+  </a>
+</div>
+
+<div class="sec">
+<h2>一、要解决什么问题</h2>
+<p>直接用大模型读 JD、读 CV 打分，本质是<strong>黑箱一次成型</strong>：分数不可解释、不稳定、无法针对具体岗位调优，面试官和招聘方都无法干预。</p>
+<p>本项目把这件事拆成<strong>结构化维度 + 异构匹配运算</strong>，目标是让<span class="hl">每个分数可解释、每个维度可校准、人工可干预</span>；核心资产不是代码，而是能从人工核验经验中持续生长的「边界库 / rubric」。</p>
+</div>
+
+
+<div class="loopbox">
+<div class="looptitle">整体流程闭环 · 边界库从人工核验经验中生长</div>
+<svg viewBox="0 0 900 460" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" style="max-width:900px;display:block;margin:0 auto">
+<title>JD-CV 结构化匹配评分流程闭环</title>
+<desc>从 JD+CV 输入到四层十维评分、产出可解释结果、人工核验台逐维裁决、差异归纳口径修订、rubric 升版回写，再反哺评分形成闭环。</desc>
+<defs>
+  <marker id="loopArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#5b8fc4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<ellipse cx="450" cy="230" rx="340" ry="150" fill="none" stroke="#e3eef8" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="362" y1="208" x2="538" y2="208" stroke="#c6d9ee" stroke-width="1"/>
+<line x1="362" y1="252" x2="538" y2="252" stroke="#c6d9ee" stroke-width="1"/>
+<circle cx="450" cy="230" r="72" fill="#f4f8fd" stroke="#c6d9ee" stroke-width="1.2"/>
+<text x="450" y="214" fill="#1f4e78" font-size="15" font-weight="600" text-anchor="middle" dominant-baseline="central">边界库生长</text>
+<text x="450" y="238" fill="#637084" font-size="11" text-anchor="middle" dominant-baseline="central">可解释 · 可校准</text>
+<text x="450" y="258" fill="#637084" font-size="11" text-anchor="middle" dominant-baseline="central">可迭代 · 可追溯</text>
+<path d="M 197.3 129.6 A 340 150 0 0 1 379.3 83.3" fill="none" stroke="#9db8d6" stroke-width="2" marker-end="url(#loopArrow)"/><path d="M 520.7 83.3 A 340 150 0 0 1 702.7 129.6" fill="none" stroke="#9db8d6" stroke-width="2" marker-end="url(#loopArrow)"/><path d="M 773.4 183.6 A 340 150 0 0 1 773.4 276.4" fill="none" stroke="#9db8d6" stroke-width="2" marker-end="url(#loopArrow)"/><path d="M 702.7 330.4 A 340 150 0 0 1 520.7 376.7" fill="none" stroke="#9db8d6" stroke-width="2" marker-end="url(#loopArrow)"/><path d="M 379.3 376.7 A 340 150 0 0 1 197.3 330.4" fill="none" stroke="#9db8d6" stroke-width="2" marker-end="url(#loopArrow)"/><path d="M 126.6 276.4 A 340 150 0 0 1 126.6 183.6" fill="none" stroke="#9db8d6" stroke-width="2" marker-end="url(#loopArrow)"/>
+
+  <g>
+    <rect x="67.6" y="125.0" width="176" height="60" rx="10" fill="#fff" stroke="#c6d9ee" stroke-width="1.2"/>
+    <circle cx="87.6" cy="145.0" r="11" fill="#1f4e78"/>
+    <text x="87.6" y="145.0" fill="#fff" font-size="10" font-weight="600" text-anchor="middle" dominant-baseline="central">01</text>
+    <text x="105.6" y="146.0" fill="#1f2733" font-size="12.5" font-weight="600" dominant-baseline="central">JD + CV 输入</text>
+    <text x="81.6" y="169.0" fill="#637084" font-size="10.5" dominant-baseline="central">带唯一ID血缘</text>
+  </g>
+  <g>
+    <rect x="362.0" y="50.0" width="176" height="60" rx="10" fill="#fff" stroke="#c6d9ee" stroke-width="1.2"/>
+    <circle cx="382.0" cy="70.0" r="11" fill="#1f4e78"/>
+    <text x="382.0" y="70.0" fill="#fff" font-size="10" font-weight="600" text-anchor="middle" dominant-baseline="central">02</text>
+    <text x="400.0" y="71.0" fill="#1f2733" font-size="12.5" font-weight="600" dominant-baseline="central">四层 × 10 维评分</text>
+    <text x="376.0" y="94.0" fill="#637084" font-size="10.5" dominant-baseline="central">边界库校准 · 连续分</text>
+  </g>
+  <g>
+    <rect x="656.4" y="125.0" width="176" height="60" rx="10" fill="#fff" stroke="#c6d9ee" stroke-width="1.2"/>
+    <circle cx="676.4" cy="145.0" r="11" fill="#1f4e78"/>
+    <text x="676.4" y="145.0" fill="#fff" font-size="10" font-weight="600" text-anchor="middle" dominant-baseline="central">03</text>
+    <text x="694.4" y="146.0" fill="#1f2733" font-size="12.5" font-weight="600" dominant-baseline="central">产出可解释结果</text>
+    <text x="670.4" y="169.0" fill="#637084" font-size="10.5" dominant-baseline="central">总分 + 向量 + 关键词字典</text>
+  </g>
+  <g>
+    <rect x="656.4" y="275.0" width="176" height="60" rx="10" fill="#fff" stroke="#c6d9ee" stroke-width="1.2"/>
+    <circle cx="676.4" cy="295.0" r="11" fill="#1f4e78"/>
+    <text x="676.4" y="295.0" fill="#fff" font-size="10" font-weight="600" text-anchor="middle" dominant-baseline="central">04</text>
+    <text x="694.4" y="296.0" fill="#1f2733" font-size="12.5" font-weight="600" dominant-baseline="central">人工核验台逐维裁决</text>
+    <text x="670.4" y="319.0" fill="#637084" font-size="10.5" dominant-baseline="central">用户裁决 · 原文证据</text>
+  </g>
+  <g>
+    <rect x="362.0" y="350.0" width="176" height="60" rx="10" fill="#fff" stroke="#c6d9ee" stroke-width="1.2"/>
+    <circle cx="382.0" cy="370.0" r="11" fill="#1f4e78"/>
+    <text x="382.0" y="370.0" fill="#fff" font-size="10" font-weight="600" text-anchor="middle" dominant-baseline="central">05</text>
+    <text x="400.0" y="371.0" fill="#1f2733" font-size="12.5" font-weight="600" dominant-baseline="central">差异归纳口径修订</text>
+    <text x="376.0" y="394.0" fill="#637084" font-size="10.5" dominant-baseline="central">裁决变更 → 口径规律</text>
+  </g>
+  <g>
+    <rect x="67.6" y="275.0" width="176" height="60" rx="10" fill="#fff" stroke="#c6d9ee" stroke-width="1.2"/>
+    <circle cx="87.6" cy="295.0" r="11" fill="#1f4e78"/>
+    <text x="87.6" y="295.0" fill="#fff" font-size="10" font-weight="600" text-anchor="middle" dominant-baseline="central">06</text>
+    <text x="105.6" y="296.0" fill="#1f2733" font-size="12.5" font-weight="600" dominant-baseline="central">rubric 升版回写</text>
+    <text x="81.6" y="319.0" fill="#637084" font-size="10.5" dominant-baseline="central">v0.1 → v0.2 生长</text>
+  </g>
+</svg>
+<div class="loopnote">06 → 02：升版后的 rubric 反哺下一轮评分，形成「打分 → 核验 → 校准 → 生长」的完整闭环（点击上方入口可体验核验台与数据）</div>
+</div>
+<div class="sec">
+<h2>二、数据规模与血缘</h2>
+<div class="kpi" style="margin-bottom:0">
+  <div><b>73</b>条真实 JD</div>
+  <div><b>66</b>条 CV 样本</div>
+  <div><b>532</b>级行业分类</div>
+  <div><b>10</b>个评分维度</div>
+</div>
+<p class="note">所有样本以唯一ID（如 <code>JD-PM-002</code>）为主键，贯穿关键词字典、维度向量、匹配得分，可回溯到源文件的具体行，保证数据血缘完整、结果可追溯。</p>
+</div>
+
+<div class="sec">
+<h2>三、方法：四层 × 10 维 × 两类</h2>
+<div class="flow">
+  <span>1 声明硬线层</span><i>→</i><span>2 标签/覆盖层</span><i>→</i><span>3 程度层</span><i>→</i><span>4 职级通道</span>
+</div>
+<p>核心设计原则：<strong>不共用一种打分逻辑，每个维度按自身现实结构选择运算形态</strong>。三种运算原语——集合覆盖度、有向图路径距离、不对称偏差函数。</p>
+<p>10 个维度分为两类，避免把集合型维度错误压成孤立数字：</p>
+<ul>
+  <li><span class="tag">数值直接对应</span>职级、年限、工具、AI含量 —— 数值本身即含义（档位/年数/锚点分）</li>
+  <li><span class="tag con">数值指代关键词内容</span>学历、行业、产品类型、B/C端、工作方向、位置 —— 数值是对一组关键词集合的编码/摘要，真正的运算对象是关键词集合</li>
+</ul>
+<p>程度层采用<strong>锚点校准的连续分（0–10 小数）</strong>：3 分=纯流程动词、5 分=有产出物无结果、8 分=产出物+数量+自主性、9–10 分=成果数据反哺，避免裸 LLM 评分向中段聚集。</p>
+</div>
+
+<div class="sec">
+<h2>四、关键机制与人工核验闭环</h2>
+<p>本项目最有价值的部分，是一套<strong>「人工核验 → 反哺标准」</strong>的闭环，让 rubric 从真实简历阅读经验中生长：</p>
+<div class="flow">
+  <span>打分产出向量</span><i>→</i><span>交互核验台逐维裁决</span><i>→</i><span>差异归纳口径</span><i>→</i><span>rubric 升版回写</span>
+</div>
+<p>对 4 条样本 × 10 维 = 40 项做人工核验，5 项裁决变更归纳出真实口径修订，标准由 <span class="hl">v0.1 → v0.2</span>：</p>
+<ul>
+  <li><strong>年限</strong>：3 条裁决均为基线 ÷2 → 由「年数×2 映射」改为「直接取年数」</li>
+  <li><strong>位置</strong>：CV 侧全过程覆盖由 9 校准为 8</li>
+  <li><strong>未声明降权</strong>：不反推、不卡流程，权重 ×0.3 后归一化</li>
+  <li><strong>无 AI 表述记 0</strong>；<strong>学历与年限独立</strong>为两个硬线维度</li>
+</ul>
+</div>
+
+<div class="sec">
+<h2>五、试跑结论（2×2 交叉）</h2>
+<table>
+<tr><th>组别</th><th>JD</th><th>CV</th><th>加权总分</th><th>结论</th></tr>
+<tr><td>组3</td><td>拼好饭—卖场设计治理</td><td>增长策略产品经理</td><td><strong>7.66</strong></td><td>本地生活行业+双端+C端高度匹配，最优</td></tr>
+<tr><td>组4</td><td>拼好饭—卖场设计治理</td><td>策略产品经理（汽车）</td><td>5.28</td><td>行业/产品类型错配，职级偏高</td></tr>
+<tr><td>组2</td><td>AI产品经理（应急消防）</td><td>策略产品经理（汽车）</td><td>4.47</td><td>AI/行业/产品类型错配</td></tr>
+<tr><td>组1</td><td>AI产品经理（应急消防）</td><td>增长策略产品经理</td><td>3.65</td><td>AI 与行业双重错配</td></tr>
+</table>
+<p class="note">验证到的机制：本地生活内部匹配行业分 8.5、跨行业降至 2.0；AI 高权重在 JD 要求 AI 时拉开差距、JD 无 AI 要求时剔除不误伤；CV 工具分高达 9+ 但按「长板不填短板」无法弥补行业与 AI 缺口；职级通道独立计分不并入总分。</p>
+</div>
+
+<div class="sec">
+<h2>六、项目特点</h2>
+<ul>
+  <li><strong>可解释</strong>：每个分数挂靠原文证据句与边界库钉子，拒绝黑箱</li>
+  <li><strong>可校准</strong>：人工核验结果驱动 rubric 升版，标准持续生长</li>
+  <li><strong>可追溯</strong>：唯一ID 数据血缘贯穿全部产物，回溯源文件行</li>
+  <li><strong>可交互</strong>：提供逐维核验台与关键词—向量可视化，非静态报告</li>
+  <li><strong>工程化</strong>：单一数据源驱动重建、版本快照归档、目录职责分明</li>
+</ul>
+<p class="note">定位说明：本项目为方法论验证 + 可用原型，聚焦「把模糊的人工判断结构化、可解释化、可迭代化」这一能力，而非已上线生产系统。</p>
+</div>
+
+<div class="meta">数据来源：公开 JD + 合成 CV ｜ 唯一ID 血缘可回溯源文件行 ｜ 人工核验结果反哺 rubric 升版（v0.1 → v0.2）</div>
+</div>
+</body>
+</html>
